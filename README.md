@@ -26,7 +26,7 @@ The setup follows the LID methodology of [Ruppik et al. (2025)](https://proceedi
 
    Both LID and loss drop in the first phase. Between steps 200 and 2,400, LID rises while loss keeps falling, exhibiting a strong negative correlation. In the late phase both stabilize and the relationship weakens. LID therefore has no monotonic relationship with performance measured through loss during pre-training, and the rise in LID does not indicate overfitting. This differs from findings reported for fine-tuning by [Ruppik et al. (2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/61c2c6338033da68885e0226881cbe71-Paper-Conference.pdf).
 
-   ![Cross-entropy losses and mean local intrinsic dimension over the course of pre-training. Lines and shaded regions show the mean and standard deviation, respectively, across five baseline seeds. Checkpoints from steps 200 to 20, 000 are shown. LID was estimated using (M, N, L) = (256, 16384, 128).](assets/baseline_loss_and_lid.png)
+   ![Cross-entropy losses and mean local intrinsic dimension over the course of pre-training. Lines and shaded regions show the mean and standard deviation, respectively, across five baseline seeds. Checkpoints from steps 200 to 20,000 are shown. LID was estimated using (M, N, L) = (256, 16384, 128).](assets/baseline_loss_and_lid.png)
 
 3. **Greater depth coincides with lower LID and loss**
 
@@ -57,8 +57,6 @@ uv sync
 ```
 
 ### Running on an HPC cluster
-
-
 
 ## Usage
 
@@ -110,11 +108,11 @@ Match the model and data settings to the checkpoint. The analyzer constructs the
 For the completed run above:
 
 ```bash
-uv run python plot_loss_and_lid.py \
+uv run python plots/plot_loss_and_lid.py \
   --run-id baseline_seed_1337 \
   --analysis-id <ANALYSIS_ID>
 
-uv run python plot_lid_vs_loss.py \
+uv run python plots/plot_lid_vs_loss.py \
   --run-id baseline_seed_1337 \
   --analysis-id <ANALYSIS_ID> 
 
